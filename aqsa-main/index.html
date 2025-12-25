@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head></head>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="title" content="Happy Birthday Website 2.0 | Aoudumber Bade">
+    <meta name="github" content="https://github.com/Aoudumber-Bade">
+    <title>Armish Birthday</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+<body>
+    <audio id="memories-song" src="memories-song.mp3" preload="auto" loop></audio>
+
+<audio id="birthday-song" src="birthday.mp3" preload="auto" loop></audio>
+    <audio id="pop-sound" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+    <canvas id="fireworksCanvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:99999;"></canvas>
+   <div id="countdown-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff0f5; z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+    
+    <div id="password-section" style="text-align: center;">
+        <h1 style="font-family: 'Titan One', sans-serif; color: #FF7882; font-size: 2.5rem; margin-bottom: 20px;">🔒 Locked Surprise</h1>
+        <p style="font-family: 'Poppins'; color: #333; margin-bottom: 15px; font-weight: bold;">Mohtarma🫠 Meri jan, Enter the Secret Code:</p>
+        <input type="password" id="secret-code" placeholder="Enter Password" 
+            style="padding: 12px; border-radius: 25px; border: 2px solid #FF7882; text-align: center; width: 200px; outline: none; display: block; margin: 0 auto;">
+        <button id="submit-pass" 
+            style="margin-top: 15px; padding: 10px 30px; border-radius: 20px; background: #FF7882; color: white; border: none; cursor: pointer; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">Unlock Surprise</button>
+        <p id="error-msg" style="color: red; margin-top: 10px; display: none; font-family: 'Poppins';">Ghalat Password! ❌</p>
+    </div>
+
+    <div id="timer-container" style="display: none; text-align: center;">
+    <div class="loading-container">
+        <h1 class="loading-text">Get Ready!</h1>
+        
+        <div id="timer-number">5</div>
+        
+        <p class="sub-text">Something special is coming for you...</p>
+    </div>
+</div>
+</div>
+...
+    <div id="wrapper">
+        <div class="flag__birthday">
+            <img src="./images/1.png" alt="" width="350" class="flag__left">
+            <img src="./images/1.png" alt="" width="350" class="flag__right">
+        </div>
+        <div class="content">
+            <div class="left">
+                <div class="title">
+                    <h1 class="happy">
+                        <span style="--t: 4s;">H</span>
+                        <span style="--t: 4.2s;">a</span>
+                        <span style="--t: 4.4s;">p</span>
+                        <span style="--t: 4.6s;">p</span>
+                        <span style="--t: 4.8s;">y</span>
+                    </h1>
+                    <h1 class="birthday">
+                        <span style="--t: 5s;">B</span>
+                        <span style="--t: 5.2s;">i</span>
+                        <span style="--t: 5.4s;">r</span>
+                        <span style="--t: 5.6s;">t</span>
+                        <span style="--t: 5.8s;">h</span>
+                        <span style="--t: 6s;">d</span>
+                        <span style="--t: 6.2s;">a</span>
+                        <span style="--t: 6.4s;">y</span>
+                    </h1>
+                    <div class="hat">
+                        <img src="./images/hat.png" alt="" width="130">
+                    </div>
+                </div>
+                <div class="date__of__birth">
+    <span style="font-family: 'Poppins', sans-serif; font-weight: bold; color: white;">26 December</span>
+</div>
+                <div class="btn">
+                    <button id="btn__letter">
+                        <div class="mail">
+                            Click Here Armish
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                    </button>
+
+                </div>
+            </div>
+            <div class="right">
+                <div class="box__account">
+                    <div class="image">
+                        <img src="./images/unnamed.png" alt="">
+                    </div>
+                    <div class="name">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Dear Armish</span>
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="balloon_one">
+                        <img width="100px" src="./images/balloon1.png" alt="">
+                    </div>
+                    <div class="balloon_two">
+                        <img width="100px" src="./images/balloon2.png" alt="">
+                    </div>
+                </div>
+                <div class="cricle">
+                    <div class="text__cricle">
+                        <span style="--i: 1;">h</span>
+                        <span style="--i: 2;">a</span>
+                        <span style="--i: 3;">p</span>
+                        <span style="--i: 4;">p</span>
+                        <span style="--i: 5;">y</span>
+                        <span style="--i: 6;">-</span>
+                        <span style="--i: 7;">b</span>
+                        <span style="--i: 8;">i</span>
+                        <span style="--i: 9;">r</span>
+                        <span style="--i: 10;">t</span>
+                        <span style="--i: 11;">h</span>
+                        <span style="--i: 12;">d</span>
+                        <span style="--i: 13;">a</span>
+                        <span style="--i: 14;">y</span>
+                        <span style="--i: 15;">-</span>
+                    </div>
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+            </div>
+        </div>
+        <div class="decorate_star star1" style="--t: 15s;"></div>
+        <div class="decorate_star star2" style="--t: 15.2s;"></div>
+        <div class="decorate_star star3" style="--t: 15.4s;"></div>
+        <div class="decorate_star star4" style="--t: 15.6s;"></div>
+        <div class="decorate_star star5" style="--t: 15.8s;"></div>
+        <div class="decorate_flower--one" style="--t: 15s;">
+            <img width="20" src="./images/decorate_flower.png" alt="">
+        </div>
+        <div class="decorate_flower--two" style="--t: 15.3s;">
+            <img width="20" src="./images/decorate_flower.png" alt="">
+        </div>
+        <div class="decorate_flower--three" style="--t: 15.6s;">
+            <img width="20" src="./images/decorate_flower.png" alt="">
+        </div>
+        <div class="decorate_bottom">
+            <img src="./images/decorate.png" alt="" width="100">
+        </div>
+        <div class="smiley__icon">
+            <img src="./images/smiley_icon.png" alt="" width="100">
+        </div>
+
+
+        <div class="boxMail">
+            <i class="fa-solid fa-xmark"></i>
+            <div class="boxMail-container">
+                <div class="card1">
+                    <div class="userImg">
+                        <img src="images/unnamed.png" alt="">
+                    </div>
+                    <h4 class="username">To: Armish 💖<span class="underline"></span></h4>
+
+                    <h3>Happy Birthday</h3>
+                    <div class="imageCute">
+                        <img src="cute1.png" alt="">
+                    </div>
+                </div>
+                <div class="card2">
+                    <div class="card2-content">
+                        <h3>To You!</h3>
+                        <h2>Happy Birthday 🥰🎂
+                            Since you came into my life, you became my favorite person, my partner, and truly my soulmate 🤍✨
+                            You understand me in ways no one else does, and having you makes everything feel complete🫠🫰🏻🫀.
+                            I pray that Allah blesses you with endless happiness, peace, success, and everything your heart wishes for 🌸🤲 May He protect you always. 
+                            I also pray that we stay together for many years, growing stronger side by side, as partners and soulmates 🫶🌙
+                            میں تم سے محبت کرتا ہوں ❤️
+اور تم میری زندگی کی پہلی ترجیح ہو 🌸                            
+                            نورِ حیات بن کر تم نے زندگی کو روشن کیا 💖✨
+روحِ جاں اور قلبِ سکون ہو تم، ہر بے قراری کی شفا 🤍🌸
+نورِ وفا میں لپٹی ہوئی، تم ہی تو ہو حیاتِ دل اور سکونِ جاں 💫🫶
+                        </h2>
+
+                        <div class="imageCute2">
+                            <img src="cute2.png" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="celebration-section" style="text-align: center; margin-top: 30px; padding-bottom: 50px;">
+            <p style="font-family: 'Poppins'; color: #ff69b4; font-weight: bold;">And one more thing...</p>
+            <button id="btn__celebrate" style="background: #ff69b4; color: white; border: none; padding: 15px 25px; border-radius: 50px; cursor: pointer; font-family: 'Dancing Script', cursive; font-size: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                Click here let's celebrate together... 🎂
+            </button>
+        </div>
+<div id="celebration-area" style="display:none; position: fixed; top:0; left:0; width:100%; height:100%; background: radial-gradient(circle, #fff5f7 0%, #feecea 100%); z-index: 10000; text-align: center; overflow: hidden; align-items: center; justify-content: center; flex-direction: column;">
+    <div class="balloons-container"></div>
+    
+    <div id="small-names-container" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none;"></div>
+    <div class="cake-section" style="position: relative; z-index: 10002; display: flex; flex-direction: column; align-items: center;">
+    <div id="neon-cake" style="cursor: pointer; position: relative; width: 250px; height: 220px; display: flex; flex-direction: column; align-items: center; transition: all 0.5s ease;">
+        
+        <div class="candles" style="display: flex; gap: 15px; margin-bottom: -5px; z-index: 5;">
+            <div class="candle" style="width: 8px; height: 30px; background: #00ffff; position: relative; box-shadow: 0 0 10px #00ffff;">
+                <div class="flame" style="position: absolute; top: -15px; left: -2px; width: 12px; height: 12px; background: orange; border-radius: 50% 50% 20% 50%; transform: rotate(-45deg); box-shadow: 0 0 15px orange; animation: flicker 0.1s infinite alternate;"></div>
+            </div>
+            <div class="candle" style="width: 8px; height: 30px; background: #ff00ff; position: relative; box-shadow: 0 0 10px #ff00ff;">
+                <div class="flame" style="position: absolute; top: -15px; left: -2px; width: 12px; height: 12px; background: orange; border-radius: 50% 50% 20% 50%; transform: rotate(-45deg); box-shadow: 0 0 15px orange; animation: flicker 0.1s infinite alternate;"></div>
+            </div>
+            <div class="candle" style="width: 8px; height: 30px; background: #00ffff; position: relative; box-shadow: 0 0 10px #00ffff;">
+                <div class="flame" style="position: absolute; top: -15px; left: -2px; width: 12px; height: 12px; background: orange; border-radius: 50% 50% 20% 50%; transform: rotate(-45deg); box-shadow: 0 0 15px orange; animation: flicker 0.1s infinite alternate;"></div>
+            </div>
+        </div>
+
+        <div class="cake-main-container" style="display: flex; position: relative;">
+            <div class="cake-left-side" style="display: flex; flex-direction: column; align-items: flex-end; transition: transform 0.8s ease;">
+                <div style="width: 50px; height: 40px; background: #ff00ff; border: 2px solid #fff; border-radius: 10px 0 0 0; box-shadow: 0 0 15px #ff00ff;"></div>
+                <div style="width: 80px; height: 50px; background: #ff00ff; border: 2px solid #fff; border-radius: 10px 0 0 0; box-shadow: 0 0 15px #ff00ff;"></div>
+                <div style="width: 110px; height: 60px; background: #ff00ff; border: 2px solid #fff; border-radius: 10px 0 0 10px; box-shadow: 0 0 15px #ff00ff;"></div>
+            </div>
+            
+            <div class="cake-right-side" style="display: flex; flex-direction: column; align-items: flex-start; transition: transform 0.8s ease;">
+                <div style="width: 50px; height: 40px; background: #ff00ff; border: 2px solid #fff; border-radius: 0 10px 0 0; border-left: none; box-shadow: 0 0 15px #ff00ff;"></div>
+                <div style="width: 80px; height: 50px; background: #ff00ff; border: 2px solid #fff; border-radius: 0 10px 0 0; border-left: none; box-shadow: 0 0 15px #ff00ff;"></div>
+                <div style="width: 110px; height: 60px; background: #ff00ff; border: 2px solid #fff; border-radius: 0 10px 10px 0; border-left: none; box-shadow: 0 0 15px #ff00ff;"></div>
+            </div>
+        </div>
+
+        <div id="neon-knife" style="position: absolute; top: -60px; left: 50%; transform: translateX(-50%); font-size: 50px; opacity: 0; transition: all 0.4s; z-index: 10;">🔪</div>
+    </div>
+    <h2 id="instruction" style="color: #FF7882; font-family: 'Dancing Script'; font-size: 35px; margin-top: 40px; text-shadow: 0 0 10px #FF7882;">Blow the candles and cut the cake! 🎂</h2>
+    <button id="close-celebration" style="margin-top: 30px; background: #FF7882; color: white; border: none; padding: 10px 25px; border-radius: 20px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">Close</button>
+</div>
+</div>
+<style>
+    @keyframes flicker {
+        0% { transform: rotate(-45deg) scale(1); opacity: 1; }
+        100% { transform: rotate(-43deg) scale(1.1); opacity: 0.8; }
+    }
+</style>
+</div>
+<div style="text-align: center; margin-top: 20px;">
+    <button id="btn__memories" style="background: #6a5acd; color: white; border: none; padding: 15px 25px; border-radius: 50px; cursor: pointer; font-family: 'Dancing Script', cursive; font-size: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+        Our Precious Memories 📸
+    </button>
+</div>
+<div id="memories-area" style="display:none; position: fixed; top:0; left:0; width:100%; height:100%; background: #fdf2f2; z-index: 20000; overflow-y: auto; padding: 40px 10px;">
+    
+    <h2 style="font-family: 'Dancing Script'; color: #ff4d6d; font-size: 40px; text-align: center; margin-bottom: 20px;">Our Special Moments</h2>
+    
+    <div class="memory-grid">
+        <div class="memory-item" style="--i: 1;">
+            <img src="images/Armish 1 .jpeg" alt="Memory 1">
+            <p>I love that Smile 🫠❤️</p>
+        </div>
+
+        <div class="memory-item" style="--i: 2;">
+            <img src="images/Armish 2 .jpeg" alt="Memory 2">
+            <p>Your First Picture to me 🫶🏻😉👻✨</p>
+        </div>
+
+        <div class="memory-item" style="--i: 3;">
+            <video controls>
+                <source src="images/moment.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <p>Thanks For this Video Mohtarma🥰I love and Best memory for me🫶🏻😉👻 🎥</p>
+        </div>
+
+        <div class="memory-item" style="--i: 4;">
+            <img src="images/Armish 3 .jpeg" alt="Memory 3">
+            <p>Always Keep Smiling 🫠🫰🏻🫀</p>
+        </div>
+
+        <div class="memory-item" style="--i: 5;">
+            <img src="images/Armish 4 .jpeg" alt="Memory 4">
+            <p>Please Be Always with me 🫶🏻😉👻</p>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 50px;">
+        <button id="close-memories" style="background: #6a5acd; color: white; border: none; padding: 12px 40px; border-radius: 25px; cursor: pointer; font-family: 'Poppins'; font-weight: bold;">🏠 Back to Home Page</button>
+    </div>
+</div>
+</div>
+</body>
+<script>
+// 1. Fireworks & Visual Logic (Keep as is)
+const canvas = document.getElementById('fireworksCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let fireworks = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+class Firework {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height;
+        this.sx = Math.random() * 2 - 1;
+        this.sy = Math.random() * -3 - 7;
+        this.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        this.done = false;
+    }
+    update() {
+        this.x += this.sx; this.y += this.sy; this.sy += 0.1;
+        if (this.sy >= 0) { this.done = true; createParticles(this.x, this.y, this.color); }
+    }
+    draw() {
+        ctx.fillStyle = this.color; ctx.beginPath();
+        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2); ctx.fill();
+    }
+}
+
+function createParticles(x, y, color) {
+    for (let i = 0; i < 40; i++) {
+        particles.push({ x, y, sx: Math.random() * 6 - 3, sy: Math.random() * 6 - 3, life: 1, color, size: Math.random() * 2 + 1 });
+    }
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    fireworks.forEach((f, i) => { f.update(); f.draw(); if (f.done) fireworks.splice(i, 1); });
+    particles.forEach((p, i) => {
+        p.x += p.sx; p.y += p.sy; p.sy += 0.05; p.life -= 0.02;
+        ctx.globalAlpha = p.life; ctx.fillStyle = p.color; ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+        if (p.life <= 0) particles.splice(i, 1);
+    });
+    ctx.globalAlpha = 1; requestAnimationFrame(animate);
+}
+
+// 2. Countdown Function (Moved outside to be globally accessible)
+function startTheSurpriseCountdown() {
+    let timeLeft = 5;
+    let countdownInterval = setInterval(function () {
+        timeLeft--;
+        $('#timer-number').text(timeLeft);
+        if (timeLeft <= 0) { 
+            clearInterval(countdownInterval); 
+            $("#countdown-overlay").fadeOut(1000); 
+        }
+    }, 1000);
+}
+
+// 3. Main Logic
+$(document).ready(function () {
+    animate();
+    
+    const bdaySong = document.getElementById('birthday-song');
+    const memSong = document.getElementById('memories-song');
+
+    // PASSWORD CLICK - FIX
+   // PASSWORD CLICK - UPDATED FIX
+    $('#submit-pass').on('click', function() {
+        const pass = $('#secret-code').val().trim();
+        
+        if(pass === "Armish26") {
+            // Memories gaana dhoond kar play karo
+            const mSong = document.getElementById('memories-song');
+            if (mSong) {
+                mSong.muted = false; // Ensure volume is up
+                mSong.volume = 1.0;
+                mSong.play().then(() => {
+                    console.log("Playing...");
+                }).catch(e => {
+                    console.log("Playback failed, will try on next click");
+                });
+            }
+
+            $('#password-section').hide();
+            $('#timer-container').show();
+            startTheSurpriseCountdown(); 
+        } else {
+            $('#error-msg').stop().fadeIn().delay(2000).fadeOut();
+            $('#secret-code').val("");
+        }
+    });
+
+    // Envelope/Letter
+    $('#btn__letter, .mail').click(function() { $('.boxMail').addClass('active'); });
+    $('.fa-xmark').click(function() { $('.boxMail').removeClass('active'); });
+
+    // Celebrate Button
+    $("#btn__celebrate").on("click", function () {
+        if (memSong) memSong.pause();
+        if (bdaySong) {
+            bdaySong.currentTime = 0;
+            bdaySong.play().catch(e => console.log("Bday song blocked"));
+        }
+        $("#celebration-area").fadeIn(500).css("display", "flex");
+        $("#neon-knife").css({ "opacity": "1", "top": "-60px" });
+        startBalloons();
+    });
+
+    $("#close-celebration").click(function() { $("#celebration-area").fadeOut(); });
+
+    // Cake Click
+    $("#neon-cake").on("click", function () {
+        if (bdaySong) bdaySong.play();
+
+        $(".cake-left-side").css("transform", "translateX(-120px) rotate(-20deg)");
+        $(".cake-right-side").css("transform", "translateX(120px) rotate(20deg)");
+        $(".flame").fadeOut(300);
+
+        setTimeout(() => {
+            $("#neon-knife").css({ "opacity": "0" });
+            $("#celebration-area").css("background", "radial-gradient(circle, #fff0f5 0%, #ffe4e1 100%)");
+            
+            // Trigger effects
+            for(let i=0; i<20; i++) { 
+                setTimeout(() => { fireworks.push(new Firework()); }, i * 150); 
+            }
+            createPartyPoppers();
+            spreadSmallNames();
+            createConfetti();
+
+            $("#instruction").fadeOut(400, function () {
+                $(this).html("<span style='font-size:35px; display:block; color:#ff4d6d;'>✨ Happy Birthday Armish ✨</span><span style='font-size:18px;'>The Most Beautiful Soul Meri jan! 💖</span>").fadeIn();
+            });
+
+            setTimeout(() => { $("#btn__memories").parent().fadeIn(1000); }, 1000);
+        }, 600);
+    });
+
+    // Memories Switch
+    $("#btn__memories").on("click", function () {
+        if (bdaySong) bdaySong.pause();
+        if (memSong) {
+            memSong.currentTime = 0;
+            memSong.play();
+        }
+        $("#memories-area").fadeIn(500).css("display", "flex");
+    });
+
+    $("#close-memories").click(function() {
+        if (memSong) memSong.pause();
+        if (bdaySong) bdaySong.play();
+        $("#memories-area").fadeOut(500);
+    });
+});
+
+// 4. Helper Effects Functions
+function startBalloons() {
+    $('.celebration-balloons').remove(); // Purane saaf
+    const container = document.getElementById('celebration-area');
+
+    for (let i = 0; i < 12; i++) {
+        const imgNum = (i % 2 === 0) ? '1' : '2'; 
+        const b = $('<img src="images/balloon' + imgNum + '.png" class="celebration-balloons">');
+        
+        // Inline style taake size aur position 100% fix ho jaye
+        b.css({
+            'position': 'absolute',
+            'width': '130px',
+            'height': 'auto',
+            'z-index': '9999',
+            'left': Math.random() * 80 + 5 + 'vw',
+            'top': Math.random() * 40 + 10 + 'vh',
+            'pointer-events': 'none'
+        });
+        
+        b.appendTo(container);
+    }
+}
+function createPartyPoppers() {
+    const emojis = ['✨', '🎉', '🎊', '🎈', '💖'];
+    for (let i = 0; i < 50; i++) {
+        const p = $('<div style="position:fixed; left:'+Math.random()*100+'vw; top:-20px; font-size:25px; z-index:10005;">'+emojis[Math.floor(Math.random()*5)]+'</div>').appendTo('body');
+        p.animate({ top: "110vh", opacity: 0 }, Math.random() * 3000 + 2000, function() { $(this).remove(); });
+    }
+}
+
+function spreadSmallNames() {
+    for (let i = 0; i < 30; i++) {
+        $('<div style="position:fixed; left:'+Math.random()*100+'vw; top:'+Math.random()*100+'vh; font-family:Dancing Script; color:rgba(255,120,130,0.4); z-index:10001; pointer-events:none;">Armish</div>').appendTo('body');
+    }
+}
+
+function createConfetti() {
+    const colors = ['#ff00ff', '#00ffff', '#ffeb3b', '#4caf50', '#ff5722'];
+    for (let i = 0; i < 100; i++) {
+        const c = $('<div style="position:fixed; width:10px; height:10px; z-index:10005;"></div>').appendTo('body');
+        c.css({
+            'left': Math.random() * 100 + 'vw', 'top': '-10px',
+            'background-color': colors[Math.floor(Math.random() * colors.length)],
+            'transform': 'rotate(' + Math.random() * 360 + 'deg)'
+        });
+        c.animate({ top: '110vh', left: '+=' + (Math.random() * 200 - 100) + 'px' }, Math.random() * 3000 + 2000, function() { $(this).remove(); });
+    }
+}   
+</script>
+</html>

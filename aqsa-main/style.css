@@ -1,0 +1,1551 @@
+html {
+    cursor: url('https://cur.cursors-4u.net/symbols/sym-9/sym833.cur'), auto !important;
+}
+@import url('https://fonts.googleapis.com/css2?family=Coiny&family=Titan+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nerko+One&family=Sriracha&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+:root{
+    --color-pink: #feecea;
+    --color-white: #fff;
+    --color-black: #333;
+    --color-text-pink: #FF7882;
+    --color-heart: #FF7882;
+    --color-bg-letter: #fff8e4;
+    --color-border: #daccbf;
+}
+html{
+    height: 100%;
+}
+/* 1. Body Styling */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(-45deg, #ff7882, #ffb6c1, #fbda61, #74ebd5);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite; /* Smooth fast animation */
+    overflow-x: hidden;
+}
+
+/* 2. Gradient Animation */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 3. Wrapper Styling */
+#wrapper {
+    position: relative;
+    height: 100%;
+    background-color: transparent;
+    background-image: 
+        linear-gradient(0deg, transparent 24%, rgba(255, 255, 255, 0.5) 25%, rgba(255, 255, 255, 0.5) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 0.5) 75%, rgba(255, 255, 255, 0.5) 76%, transparent 77%, transparent), 
+        linear-gradient(90deg, transparent 24%, rgba(255, 255, 255, 0.5) 25%, rgba(255, 255, 255, 0.5) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 0.5) 75%, rgba(255, 255, 255, 0.5) 76%, transparent 77%, transparent);
+    background-size: 80px 80px;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* 4. Stars Texture (Pseudo-element) */
+#wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/stardust.png'); /* Stars texture */
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: -1; /* Background ke andar rahega */
+}
+.flag__birthday{
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-200px);
+    animation: translateYFlag 1.5s 2s forwards;
+}
+@keyframes translateYFlag{
+    to{
+        transform: translateY(-10px);
+    }
+}
+.flag__birthday .flag__left{
+    transform: rotate(-10deg) translate(-20px,30px);
+}
+.flag__birthday .flag__right{
+    transform: rotate(10deg) translate(20px,30px) scaleX(-1);
+}
+.content{
+    width: 100%;
+    position: relative;
+    display: flex;
+    padding-top: 3rem;
+}
+.content .left, .content .right{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.content .left{
+    width: 40%;
+}
+.content .right{
+    width: 60%;
+}
+.left .btn{
+    transform: scale(0);
+    animation: scaleCricle 2s 16s forwards ease-in-out;
+}
+#btn__letter{
+    position: relative;
+    margin-top: 30px;
+    background-color: var(--color-text-pink);
+    outline: none;
+    padding: 5px 15px;
+    font-size: 1rem;
+    border-radius: 50px;
+    border: 3px solid var(--color-black);
+    font-family: "Sriracha", cursive;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    transform: scale(1);
+    transition: all .5s ease-in-out;
+}
+#btn__letter:active{
+    transform: scale(0.7);
+}
+#btn__letter i{
+    margin-left: 5px;
+}
+#btn__letter:hover{
+    border-color: var(--color-heart);
+    background-color: var(--color-heart);
+    color: #fff;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+#btn__letter:hover i{
+    animation: rotateHeart 1s infinite linear;
+}
+@keyframes rotateHeart{
+    0%,50%, 100%{
+        transform: rotate(0deg);
+    }
+    25%{
+        transform: rotate(12deg);
+    }
+    75%{
+        transform: rotate(-12deg);
+    }
+}
+.title{
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    font-family: "Titan One", sans-serif;
+    font-size: 3rem;
+    flex-direction: column;
+    perspective: 1000px;
+}
+.title .happy, .title .birthday{
+    position: relative;
+    text-shadow: 4px 4px var(--color-black), 
+                -4px 4px var(--color-black), 
+                4px -4px var(--color-black), 
+                -4px -4px var(--color-black), 
+                4px 8px 0 var(--color-black);
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+}
+.title .happy{
+    color: var(--color-white);
+}
+.title .happy span, .title .birthday span{
+    transform: translateY(50px);
+    opacity: 0;
+    visibility: hidden;
+    animation: txtTranslateY .5s var(--t) forwards;
+}
+@keyframes txtTranslateY{
+    100%{
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+}
+.title .birthday{
+    color: var(--color-text-pink);
+}
+
+.title .hat{
+    position: absolute;
+    right: 45px;
+    top: -350px;
+    transform: rotate(-40deg);
+    z-index: -1;
+    animation: topHat 4s 7s forwards ease;
+}
+@keyframes topHat{
+    20%, 30%{
+        top: -30px;
+        transform-origin: left;
+        transform: rotate(-40deg);
+    }
+    35%, 100%{
+        top: -30px;
+        transform: rotate(0deg);
+    }
+}
+.date__of__birth, .name{
+    display: flex;
+    justify-content:space-around;
+    align-items: center;
+    background-color: var(--color-text-pink);
+    border-radius: 50px;
+    margin-top: 20px;
+    font-family: "Sriracha", cursive;
+    
+}
+.date__of__birth{
+    border: 3px solid var(--color-black);
+    position: relative;
+    transform: translateY(-100px);
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+    width: 0px;
+    animation: dateOfBirth 5s 9s forwards;
+}
+@keyframes dateOfBirth{
+    20%,40%{
+        width: 0px;
+        height: 0;
+        transform: translateY(0px);
+        opacity: 1;
+        visibility: visible;
+    }
+    45%{
+        transform: translateY(0px);
+        opacity: 1;
+        visibility: visible;
+        width: 300px;
+        height: 0px;
+    }
+    50%,100%{
+        transform: translateY(0px);
+        opacity: 1;
+        visibility: visible;
+        width: 300px;
+        height: 50px;
+    }
+}
+.name{
+    position: absolute;
+    padding: 0px 20px;
+    bottom: -20px;
+    border: 3px solid var(--color-black);
+    font-family: 'Dancing Script', cursive;
+}
+.date__of__birth span, .name span{
+    font-weight: bold;
+    margin: 0px 40px;
+}
+.date__of__birth span{
+    font-size: 1.2rem;
+}
+.name span{
+    font-size: 1.7rem;
+}
+.right .box__account{
+    position: relative;
+    transform: translateY(700px);
+    animation: topBoxImage 8s 7s forwards ease-in;
+}
+@keyframes topBoxImage{
+    to{
+        transform: translateY(0);
+    }
+}
+.content .right .image{
+    position: relative;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    border: 6px solid var(--color-black);
+}
+.content .right .image img{
+    width: 100%;
+    object-fit: cover;
+
+}
+.cricle{
+    position: absolute;
+    top: 20px;
+    right: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: scale(0);
+    animation: scaleCricle 3s 15s forwards ease-in-out;
+}
+@keyframes scaleCricle {
+    0%{
+        transform: scale(0);
+    }
+    10%{
+        transform: scale(1.3);
+    }
+    20%{
+        transform: scale(0.7);
+    }
+    30%,100%{
+        transform: scale(1);
+    }
+
+}
+.text__cricle{
+    width: 100px;
+    height: 100px;
+    background-color: var(--color-text-pink);
+    border-radius: 50%;
+    border: 5px solid var(--color-black);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: rotateCricle 5s linear infinite;
+}
+@keyframes rotateCricle{
+    to{
+        transform: rotate(360deg);
+    }
+}
+.text__cricle span{
+    top: 0%;
+    left: 50%;
+    position: absolute;
+    color: var(--color-black);
+    transform: rotate(calc(var(--i) * 24deg));
+    transform-origin: 0 45px;
+    font-family: "Sriracha", cursive;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+}
+.fa-heart{
+    color: var(--color-heart);
+    filter: drop-shadow(0 0 3px var(--color-heart));
+    animation: scaleHeart 1s infinite linear;
+}
+.cricle .fa-heart{
+    position: absolute;
+    transform: scale(0.85);
+}
+@keyframes scaleHeart{
+    50%{
+        transform: scale(1.2);
+    }
+}
+.right .balloon_one{
+    position: absolute;
+    top: -70px;
+    left: -70px;
+    animation: balloon1 2s infinite linear;
+}
+@keyframes balloon1{
+    0%, 50%,100%{
+        transform-origin: bottom right;
+        transform: rotate(0deg);
+    }
+    25%{
+        transform-origin: bottom right;
+        transform: rotate(3deg);
+    }
+    75%{
+        transform-origin: bottom right;
+        transform: rotate(-3deg);
+    }
+}
+.right .balloon_two{
+    position: absolute;
+    top: 170px;
+    right: -65px;
+    z-index: -1;
+    transform: rotate(10deg);
+    animation: balloon2 2s infinite linear;
+}
+@keyframes balloon2 {
+    0%,50%,100%{
+        transform-origin: bottom left;
+        transform: rotate(10deg);
+    }
+    25%{
+        transform-origin: bottom left;
+        transform: rotate(7deg);
+    }
+    75%{
+        transform-origin: bottom left;
+        transform: rotate(13deg);
+    }
+}
+
+.decorate_star{
+    position: absolute;
+    transform: scale(0);
+    background-color: var(--color-black);
+    clip-path: polygon(0 50%, 35% 35%, 50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%);
+    animation: scaleCricle 3s var(--t) forwards, 
+            scaleStar 2s 16s infinite ease-in-out;
+}
+.decorate_star.star1{
+    width: 20px;
+    height: 20px;
+    top: 75px;
+    left: 300px;
+}
+.decorate_star.star2{
+    width: 15px;
+    height: 20px;
+    top: 35px;
+    right: 360px;
+}
+.decorate_star.star3{
+    width: 14px;
+    height: 14px;
+    top: 290px;
+    left: 630px;
+}
+.decorate_star.star4{
+    width: 18px;
+    height: 18px;
+    bottom: 60px;
+    left: 35px;
+}
+.decorate_star.star5{
+    width: 16px;
+    height: 18px;
+    bottom: 140px;
+    left: 500px;
+}
+@keyframes scaleStar {
+    25%{
+        transform: scale(0.8);
+    }
+    50%{
+        transform: scale(1.1);
+    }
+}
+.decorate_bottom{
+    position: absolute;
+    right: 0;
+    bottom: -10px;
+}
+.decorate_flower--one{
+    position: absolute;
+    top: 250px;
+    left: 50px;
+    transform: scale(0);
+    animation: scaleCricle 3s var(--t) forwards ease-in-out;
+}
+.decorate_flower--two{
+    position: absolute;
+    top: 225px;
+    left: 540px;
+    transform: scale(0);
+    animation: scaleCricle 3s var(--t) forwards ease-in-out;
+}
+.decorate_flower--three{
+    position: absolute;
+    top: 150px;
+    right: 235px;
+    transform: scale(0);
+    animation: scaleCricle 3s var(--t) forwards ease-in-out;
+}
+.smiley__icon{
+    position: absolute;
+    bottom: 180px;
+    left: 600px;
+    transform: scale(0);
+    animation: scaleCricle 3s 15s forwards ease-in-out;
+}
+
+
+.box__letter{
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: rgba(0,0,0,.5);
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: none;
+}
+.box__letter .letter__border{
+    position: absolute;
+    width: 55vw;
+    height: 450px;
+    background-color: var(--color-white);
+    border-radius: 27px;
+    padding: 17px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    display: none;
+}
+.letter__border .close{
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    width: 30px;
+    height: 30px;
+    background-color: var(--color-white);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    cursor: pointer;
+}
+.letter__border .letter{
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-bg-letter);
+    border-radius: 10px;
+    padding-top: 15px;
+}
+.letter__border .letter .title__letter{
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-weight: bold;
+    font-size: 2.4rem;
+}
+.title__letter .fa-solid{
+    margin-left: 5px;
+    font-size: 1.3rem;
+}
+.letter__border .letter .content__letter{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    padding-top: 1.5rem;
+    padding-bottom: 70px;
+}
+.letter__border .letter .content__letter .left{
+    position: relative;
+    width: 50%;
+    height: 100%;
+    padding: 1.7rem;
+    border-right: 3px solid var(--color-border);
+}
+.content__letter .left #heart__letter{
+    opacity: 0;
+    width: 100%;
+}
+#heart__letter.animationOp{
+    animation: opacityHeart 1s 1s forwards;
+}
+@keyframes opacityHeart{
+    to{
+        opacity: 1;
+    }
+}
+.content__letter .left .heart{
+    position: absolute;
+    opacity: 0;
+}
+.content__letter .left .heart.animation{
+    animation: scaleHeartLetter 1s var(--t) infinite ease-in-out;
+}
+@keyframes scaleHeartLetter{
+    0%{
+        opacity: 1;
+        transform: scale(0);
+    }
+    10%{
+        opacity: 1;
+        transform: scale(1.3);
+    }
+    20%{
+        opacity: 1;
+        transform: scale(0.7);
+    }
+    30%,100%{
+        opacity: 1;
+        transform: scale(1);
+    }
+    
+}
+.content__letter .left .heart_1{
+    top: 90px;
+    left: 30px;
+}
+.content__letter .left .heart_2{
+    top: 20px;
+    right: 70px;
+}
+.content__letter .left .heart_3{
+    bottom: 50px;
+    left: 145px;
+}
+.content__letter .left .heart_4{
+    top: 140px;
+    right: 35px;
+}
+.content__letter .right{
+    position: relative;
+    width: 50%;
+}
+.content__letter .right .love__img{
+    opacity: 0;
+    position: absolute;
+    right: 20px;
+    top: -100px;
+}
+.love__img.animationOp{
+    animation: opacityHeart 1s 1s forwards;
+}
+.content__letter .right .text__letter{
+    margin-top: 60px;
+    padding: 20px 15px 10px 15px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+}
+.content__letter .right #mewmew{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    opacity: 0;
+}
+#mewmew.animationOp{
+    animation: opacityHeart 1s 1s forwards;
+}
+
+
+#copy {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+}
+
+#copy a {
+    text-decoration: none;
+    color: #191919d7;
+}
+
+#copy p {
+    color: #4275ff;
+    text-align: center;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+
+@media screen and (max-width: 658px)   {
+
+    .flag__birthday .flag__left {
+        transform: rotate(-10deg) translate(-119px,3px);
+    }
+
+    .flag__birthday .flag__right {
+        transform: rotate(10deg) translate(-106px,39px) scaleX(-1);
+    }
+
+    .content {
+        width: 100%;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 25px;
+        align-items: center;
+        padding-top: 2rem;
+    }
+
+    .title {
+        position: relative;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        font-family: "Titan One", sans-serif;
+        font-size: 1.5rem;
+        letter-spacing: 8px;
+        flex-direction: column;
+        perspective: 1000px;
+    }
+
+    #btn__letter {
+        position: relative;
+        margin-top: 17px;
+        width: 209px;
+        background-color: var(--color-text-pink);
+        outline: none;
+        padding: 6px 4px;
+        font-size: 1rem;
+        border-radius: 50px;
+        border: 3px solid var(--color-black);
+        font-family: "Sriracha", cursive;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 2;
+        /* transform: scale(1); */
+        transition: all .5s ease-in-out;
+    }
+
+    .cricle {
+        position: absolute;
+        top: 10px;
+        right: -54px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transform: scale(0);
+        animation: scaleCricle 3s 15s forwards ease-in-out;
+    }
+
+    .title .hat {
+        position: absolute;
+        right: -98px;
+        top: -51px !important;
+        transform: rotate(-40deg);
+        z-index: -1;
+        animation: topHat 4s 7s forwards ease;
+    }
+
+    .box__letter .letter__border {
+        position: absolute;
+        width: 90vw;
+        height: 315px;
+        background-color: var(--color-white);
+        border-radius: 27px;
+        padding: 17px;
+        box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+        display: none;
+    }
+
+    .letter__border .letter {
+        width: 100%;
+        height: 100%;
+        background-color: var(--color-bg-letter);
+        border-radius: 10px;
+        padding-top: 15px;
+    }
+
+    .letter__border .letter .title__letter {
+        text-align: center;
+        font-family: 'Dancing Script', cursive;
+        font-weight: bold;
+        font-size: 1.4rem;
+    }
+
+    .letter__border .letter .content__letter {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        padding-top: .7rem;
+        padding-bottom: 70px;
+    }
+
+    .content__letter .right .text__letter {
+        margin-top: -14px;
+        padding: 20px 15px 10px 15px;
+        font-family: 'Dancing Script', cursive;
+        font-size: .8rem;
+    }
+
+    .content__letter .right .love__img {
+        opacity: 0;
+        position: absolute;
+        right: 126px;
+        top: 167px;
+    }
+
+    .love__img img {
+ 
+            width: 84px;
+
+    }
+
+    .content .right .image {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        border: 6px solid var(--color-black);
+    }
+
+    .name {
+        position: absolute;
+        padding: 0px 3px;
+        bottom: -6px;
+        border: 3px solid var(--color-black);
+    }
+
+    .name span {
+        font-size: 1rem;
+    }
+
+    .right .balloon_one {
+        position: absolute;
+        top: 10px;
+        left: -77px;
+        animation: balloon1 2s infinite linear;
+    }
+
+    .right .balloon_one img{
+        width: 76px !important;
+    }
+
+
+}
+
+
+
+
+
+
+
+/* --- PREMIUM LETTER BOX START --- */
+.boxMail {
+    position: fixed;
+    background: rgba(0, 0, 0, 0.4); /* Transparent Black overlay */
+    backdrop-filter: blur(10px); /* Piche wali screen blur ho jayegi */
+    -webkit-backdrop-filter: blur(10px);
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: scale(0.8);
+    visibility: hidden;
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 1000000;
+}
+
+.boxMail.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.boxMail .boxMail-container {
+    position: relative;
+    width: 900px; 
+    /* height: 700px;  <-- Is line ko delete kar dein ya comment kar dein */
+    min-height: 700px; /* Kam se kam itna rahe */
+    height: auto;      /* Is se envelope text ke mutabiq bara ho jayega */
+    display: flex;
+    perspective: 2000px;
+    transition: all 0.5s;
+    padding-bottom: 50px; /* Neeche se thori jagah chorne ke liye */
+}
+
+.boxMail .boxMail-container:hover {
+    transform: rotate(-2deg); /* Halka sa tilt */
+}
+
+/* Card Opening Logic */
+.boxMail .boxMail-container:hover .card1 {
+    transform: rotateY(-140deg);
+    box-shadow: 15px 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Glassy Borders & Shared Styles */
+.boxMail .boxMail-container .card1,
+.boxMail .boxMail-container .card2 {
+    position: absolute;
+    width: 50%; /* 50-50 split */
+    height: 100%;
+    top: 0;
+    left: 0;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    overflow: hidden;
+}
+/* Line 889 ke niche ye paste karein */
+
+.details p {
+    max-height: 500px;  /* Message ki lambai limit karne ke liye */
+    overflow-y: auto;   /* Zyada text hone par scroll bar aa jaye */
+    padding-right: 15px;
+    font-size: 19px;    /* Aap apne hisab se chota bara kar sakte hain */
+    line-height: 1.7;
+    color: #444;        /* Text ka color */
+    text-align: center;
+}
+
+/* Scrollbar ko thora pyara dikhane ke liye */
+.details p::-webkit-scrollbar {
+    width: 5px;
+}
+.details p::-webkit-scrollbar-thumb {
+    background: #ff4d6d;
+    border-radius: 10px;
+}
+
+/* Front Cover Styling */
+.boxMail .boxMail-container .card1 {
+    background: linear-gradient(135deg, #FF7882 0%, #ff5e6a 100%);
+    z-index: 2;
+    transform-style: preserve-3d;
+    transform-origin: left;
+    transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* Inside Content Styling */
+.boxMail .boxMail-container .card2 {
+    left: 50%; /* Doosra hissa */
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    z-index: 1;
+}
+
+/* Photo inside letter */
+.boxMail .card1 .userImg {
+    width: 100px;
+    height: 100px;
+    border: 4px solid white;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(255,255,255,0.5);
+    margin-bottom: 15px;
+}
+
+.boxMail .card1 .userImg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.boxMail .card1 h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Close Icon Styling */
+.boxMail .fa-xmark {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 35px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boxMail .fa-xmark:hover {
+    transform: rotate(90deg) scale(1.2);
+    color: #FF7882;
+}
+/* --- PREMIUM LETTER BOX END --- */
+@keyframes texth3{
+    0%{
+        opacity: 1;
+        visibility: visible;
+        padding: 20px 0px 10px 60px;
+    }
+    100%{
+        opacity: 1;
+        visibility: visible;
+        padding: 20px 0px 10px 152px; 
+    }
+}
+.boxMail .boxMail-container .card2 h2{
+    font-family: 'Dancing Script', cursive;
+    padding: 0px 20px;
+    text-indent: 20px;
+    font-size: 22px;
+    opacity: 0;
+}
+.boxMail .boxMail-container .card2:hover h2{
+    animation: texth2 2s forwards;
+    animation-delay: 4s;
+    transition: 1s;
+}
+@keyframes texth2{
+    0%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+.boxMail .boxMail-container .card2 .card2-content .imageCute2{
+    position: absolute;
+    top: 5px;
+    left: 20px;
+    opacity: 0;
+    transition: 1s;
+}
+.boxMail .boxMail-container .card2 .card2-content:hover .imageCute2{
+    animation: cute3 1s linear infinite,
+                cute4 3s 2s forwards;
+    animation-delay: 2s;
+    transition: 1s;
+}
+@keyframes cute3{
+    0%{
+        opacity: 1;
+        transform: rotate(0deg);
+    }
+    25%{
+        opacity: 1;
+        transform: rotate(5deg);
+    }
+    50%{
+        opacity: 1;
+        transform: rotate(0deg);
+    }
+    75%{
+        opacity: 1;
+        transform: rotate(-5deg);
+    }
+    100%{
+        opacity: 1;
+        transform: rotate(0deg);
+    }
+}
+@keyframes cute4{
+    0%{
+        left: 20px;
+    }
+    100%{
+        left: 100px;
+    }
+}
+.boxMail .boxMail-container .card2 .card2-content .imageCute2 img{
+    width: 40px;
+}
+.boxMail .fa-xmark{
+    position: fixed;
+    top: 0;
+    right: 0;
+    font-size: 30px;
+    padding: 10px 25px;
+    cursor: pointer;
+    color: white;
+    z-index: 10000000000000000;
+}
+/* =========================================
+   CELEBRATION & CAKE SECTION (FIXED)
+   ========================================= */
+
+.celebration-section {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    margin-top: 40px;
+    padding-bottom: 80px;
+    transform: scale(0);
+    /* Yahan spelling 'scaleCricle' hi rakhi hai jo aapke main code mein thi */
+    animation: scaleCricle 2s 17s forwards ease-in-out;
+}
+
+#btn__celebrate {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(45deg, #FF7882, #ffb6c1);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Sriracha', cursive;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 20px rgba(255, 120, 130, 0.3);
+}
+
+#btn__celebrate:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 30px rgba(255, 120, 130, 0.5);
+}
+
+/* Shine effect on button hover */
+#btn__celebrate::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -100%;
+    width: 100%; height: 200%;
+    background: rgba(255,255,255,0.3);
+    transform: rotate(45deg);
+    transition: 0.6s;
+}
+#btn__celebrate:hover::after { left: 150%; }
+
+#celebration-area {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    /* Background ko radial gradient kiya taake focus cake par rahe */
+    background: radial-gradient(circle, rgba(255,120,130,0.2) 0%, rgba(0,0,0,0.97) 80%);
+    backdrop-filter: blur(15px);
+    z-index: 9999999;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#cake-img {
+    width: 250px;
+    cursor: pointer;
+    z-index: 10000;
+    filter: drop-shadow(0 0 20px #FF69B4);
+    animation: float 3s ease-in-out infinite;
+}
+
+/* The Main Floating Name after Cake Cut */
+.floating-name {
+    position: fixed;
+    top: 35%;
+    width: 100%;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 5.5rem;
+    background: linear-gradient(to bottom, #FF7882, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 10px 30px rgba(255, 120, 130, 0.4);
+    z-index: 10005;
+    pointer-events: none;
+    animation: premiumNameFloat 4s ease-in-out infinite alternate;
+}
+
+/* Galti fix: Do do floatName animations ki jagah sirf ye aik rakhi hai */
+@keyframes premiumNameFloat {
+    from { transform: translateY(0) scale(1); filter: brightness(1); }
+    to { transform: translateY(-30px) scale(1.05); filter: brightness(1.2); }
+}
+
+/* Galti fix: BurstUp mein 'calc' add kiya taake random movement sahi chale */
+.big-heart {
+    position: absolute;
+    pointer-events: none;
+    z-index: 100;
+    animation: burstUp 3s ease-out forwards;
+}
+
+@keyframes burstUp {
+    0% { transform: translate(0, 0) scale(0); opacity: 0; }
+    15% { opacity: 1; transform: scale(1.2); }
+    100% { 
+        transform: translate(calc(var(--random-x, 0px)), -500px) rotate(calc(var(--random-deg, 0deg))); 
+        opacity: 0; 
+    }
+}
+
+/* Animations for balloons & other items */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.balloon_one, .balloon_two, .hat img, .image img {
+    animation: float 4s ease-in-out infinite;
+}
+    #neon-knife {
+        position: absolute;
+        top: -60px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 50px;
+        opacity: 0; 
+        transition: all 0.4s ease;
+        z-index: 10005 !important; 
+        pointer-events: none;
+    }
+/* --- MEMORIES SECTION START --- */
+#memories-area {
+    padding: 60px 20px;
+    background: #fdf2f2; /* Halka pinkish background */
+    min-height: 100vh;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Desktop par 3-4, mobile par 1 */
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.memory-item {
+    background: white;
+    padding: 15px 15px 50px 15px; /* Niche caption ke liye space */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid #ffffff;
+    position: relative;
+    /* Polaroid Tilt Effect */
+    transform: rotate(calc(-3deg + (6deg * var(--i, 1))));
+}
+
+.memory-item:hover {
+    transform: rotate(0deg) scale(1.08);
+    z-index: 50;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* Image aur Video dono ka size fix karne ke liye */
+.memory-item img, 
+.memory-item video {
+    width: 100%;
+    height: 280px;
+    object-fit: cover; /* Photo/Video stretch nahi hogi */
+    border-radius: 4px;
+    display: block;
+    background: #eee; /* Loading ke waqt halka color */
+}
+
+/* Captions Style */
+.memory-item p {
+    font-family: 'Dancing Script', cursive; 
+    font-size: 1.6rem;
+    color: #FF7882;
+    margin-top: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Video specific styling taake controls pyare lagein */
+.memory-item video::-webkit-media-controls-panel {
+    background-image: linear-gradient(transparent, rgba(0,0,0,0.5));
+}
+/* --- MEMORIES SECTION END --- */
+
+/* Close Button Style */
+#close-memories {
+    transition: background 0.3s;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#close-memories:hover {
+    background: #483d8b !important;
+}
+.boxMail-container .details {
+    height: 100%;
+    overflow-y: auto;   /* Ye line message ko scrollable banayegi */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Scrollbar ko hide karne ke liye (Optional - agar bura lag raha ho) */
+.boxMail-container .details::-webkit-scrollbar {
+    display: none;
+}
+/* --- ATTRACTIVE LOADING TEXT STYLE --- */
+.loading-text {
+    font-family: 'Dancing Script', cursive; /* Stylish font */
+    font-size: 3.5rem;
+    color: #ffffff; 
+    text-align: center;
+    text-shadow: 0 0 15px rgba(255, 120, 130, 0.8), 2px 4px 5px rgba(0,0,0,0.2);
+    animation: pulseText 2s infinite ease-in-out;
+    margin-bottom: 20px;
+}
+
+.loading-text span {
+    display: block;
+    font-family: 'Sriracha', cursive;
+    font-size: 1.2rem;
+    color: #FF7882;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 5px 15px;
+    border-radius: 50px;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@keyframes pulseText {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.05); filter: brightness(1.3); }
+}
+.loading-container {
+    height: 100vh;
+    width: 100vw; /* Fix: Taake gradient poori screen par nazar aaye */
+    position: fixed; /* Fix: Taake background kisi cheez se kharab na ho */
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(-45deg, #ff7882, #ffb6c1, #fbda61, #74ebd5);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    z-index: 9999; /* Taake ye sab se upar nazar aaye */
+}
+
+/* Timer number ko thora aur bold aur bada dikhane ke liye */
+#timer-number {
+    font-family: 'Titan One', sans-serif;
+    font-size: 10rem; /* Size thora aur bada kiya */
+    color: #333;
+    text-shadow: 6px 6px 0px #FF7882;
+    margin: 10px 0;
+    line-height: 1;
+}
+
+/* Niche wala text agar abhi bhi sadah hai toh isay pyara banayein */
+.sub-text {
+    font-family: 'Sriracha', cursive;
+    font-size: 1.4rem;
+    color: #444;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 10px 30px;
+    border-radius: 50px;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+@media screen and (max-width: 600px) {
+    #timer-number {
+        font-size: 6rem; /* Mobile par thora chota taake fit aaye */
+    }
+    .loading-text {
+        font-size: 2.5rem;
+    }
+    .sub-text {
+        font-size: 1rem;
+        padding: 8px 20px;
+    }
+}
+/* =========================================
+   FINAL MEMORIES LAYOUT FIX (PASTE AT END)
+   ========================================= */
+
+#memories-area {
+    display: none; /* JS isay handle karegi */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #fdf2f2 !important;
+    z-index: 2000000;
+    overflow-y: auto;
+    padding: 50px 10px !important;
+    /* Sab kuch center karne ke liye niche wali lines */
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+}
+
+/* Heading ko center karne ke liye */
+#memories-area h2 {
+    width: 100% !important;
+    margin-bottom: 40px !important;
+    font-family: 'Dancing Script', cursive !important;
+    font-size: clamp(30px, 8vw, 50px) !important;
+    color: #FF7882 !important;
+}
+
+/* Pictures aur Video ka grid layout */
+.memory-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 30px !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding-bottom: 60px !important;
+}
+
+/* Polaroid Items Styling */
+.memory-item {
+    background: white !important;
+    padding: 12px 12px 40px 12px !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+    width: 280px !important; /* Mobile/Desktop balance */
+    transform: rotate(calc(-3deg + (6deg * var(--i, 1)))) !important;
+    transition: 0.4s ease !important;
+    border: 1px solid #eee !important;
+}
+
+.memory-item:hover {
+    transform: rotate(0deg) scale(1.1) !important;
+    z-index: 100 !important;
+}
+
+.memory-item img, 
+.memory-item video {
+    width: 100% !important;
+    height: 250px !important;
+    object-fit: cover !important;
+    border-radius: 4px !important;
+}
+
+/* Back Button ko Center mein laane ke liye */
+#close-memories {
+    display: block !important;
+    margin: 40px auto 100px auto !important;
+    background: #6a5acd !important;
+    color: white !important;
+    border: none !important;
+    padding: 15px 40px !important;
+    border-radius: 50px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    position: relative !important;
+    clear: both !important;
+}
+
+/* Mobile responsive adjustments */
+@media screen and (max-width: 600px) {
+    .memory-item {
+        width: 90% !important; /* Mobile par bari dikhegi */
+        max-width: 320px;
+    }
+}
+/* --- UPDATED BALLOONS FOR CAKE SECTION --- */
+
+/* Balloon ka size bada aur position set karne ke liye */
+.celebration-balloons {
+    position: absolute;
+    width: 120px !important; /* Kafi bade balloons */
+    height: auto !important; 
+    z-index: 10001; /* Cake se upar ya barabar */
+    pointer-events: none;
+    /* Naya animation jo balloons ko screen par hi rakhega */
+    animation: floatAround 8s ease-in-out infinite alternate !important;
+}
+
+/* Ye animation balloons ko upar bhagane ki bajay screen par jhumne dega */
+@keyframes floatAround {
+    0% { 
+        transform: translateY(0) translateX(0) rotate(0deg); 
+    }
+    50% {
+        transform: translateY(-40px) translateX(30px) rotate(10deg);
+    }
+    100% { 
+        transform: translateY(-20px) translateX(-30px) rotate(-10deg); 
+    }
+}
+
+/* Mobile ke liye thoda chota size taake screen bhar na jaye */
+@media screen and (max-width: 600px) {
+    .celebration-balloons {
+        width: 80px !important;
+    }
+}
+/* =========================================
+   MOBILE RESPONSIVENESS FOR ENVELOPE
+   ========================================= */
+@media screen and (max-width: 900px) {
+    .boxMail .boxMail-container {
+        width: 95% !important;   /* Mobile par poori screen cover karega */
+        height: auto !important;
+        min-height: 400px !important;
+        flex-direction: column !important; /* Dono cards upar neeche ho jayenge */
+        perspective: none !important;      /* Mobile par tilt effect hata dete hain */
+    }
+
+    .boxMail .boxMail-container .card1,
+    .boxMail .boxMail-container .card2 {
+        width: 100% !important;  /* Cards poori width le lenge */
+        position: relative !important;
+        left: 0 !important;
+        height: auto !important;
+        border-radius: 10px !important;
+    }
+
+    .boxMail .boxMail-container .card2 {
+        margin-top: -10px !important; /* Dono cards ko jorne ke liye */
+        padding: 15px !important;
+    }
+
+    .details p {
+        max-height: none !important; /* Mobile par scroll ki bajay poora dikhao */
+        font-size: 16px !important;  /* Mobile ke liye thora chota font */
+    }
+
+    .boxMail .fa-xmark {
+        top: 10px !important;
+        right: 15px !important;
+        background: rgba(0,0,0,0.5); /* Mobile par close button wazeh nazar aaye */
+        border-radius: 50%;
+        padding: 5px 12px !important;
+    }
+}
+/* MOBILE FIXES */
+@media screen and (max-width: 600px) {
+    .boxMail .boxMail-container {
+        width: 90% !important;
+        height: auto !important;
+        flex-direction: column !important;
+        transform: scale(0.9) !important;
+    }
+    .boxMail .card1, .boxMail .card2 {
+        width: 100% !important;
+        position: relative !important;
+        left: 0 !important;
+        height: 350px !important; /* Fixed height for mobile cards */
+    }
+    .details p {
+        font-size: 14px !important;
+        max-height: 200px !important;
+    }
+    #memories-area {
+        display: flex !important; /* Force show memories */
+        padding: 20px !important;
+    }
+    .memory-item {
+        width: 100% !important;
+        margin-bottom: 20px !important;
+    }
+}
+/* Watermark chupane ki koshish */
+#tiiny-host-badge, .tiiny-badge, a[href*="tiiny.site"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
